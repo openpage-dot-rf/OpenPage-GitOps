@@ -1,0 +1,18 @@
+# Source: openpage-app/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: "frontend-8335043597c8"
+  namespace: "openpage-0812951a-c377-4045-8c09-83595bd5222d"
+  labels:
+    app.kubernetes.io/name: "frontend"
+    openpage/project-id: "0812951a-c377-4045-8c09-83595bd5222d"
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: "frontend"
+    openpage/project-id: "0812951a-c377-4045-8c09-83595bd5222d"
+  ports:
+    - port: 80
+      targetPort: 80
+
