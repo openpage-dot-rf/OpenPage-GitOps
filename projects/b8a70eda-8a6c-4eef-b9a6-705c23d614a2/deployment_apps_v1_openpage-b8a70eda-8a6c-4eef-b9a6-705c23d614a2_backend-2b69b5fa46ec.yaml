@@ -25,7 +25,7 @@ spec:
         app.kubernetes.io/name: "backend"
         openpage/project-id: "b8a70eda-8a6c-4eef-b9a6-705c23d614a2"
       annotations:
-        openpage/source-sha: "a9795cdbb7818011c3184dee31187eb7c5584aaf"
+        openpage/source-sha: "413678834f3aa42ca0be5debce31828813b019be"
         openpage/config-revision: "1"
     spec:
       automountServiceAccountToken: false
@@ -38,7 +38,7 @@ spec:
             value: "0"
       containers:
         - name: "backend"
-          image: "ghcr.io/openpage-dot-rf/b8a70eda-8a6c-4eef-b9a6-705c23d614a2-backend@sha256:a03e0b235e8e99b12918c0ae6178d49363a2916eab7ba105f23c9547e4b8f070"
+          image: "ghcr.io/openpage-dot-rf/b8a70eda-8a6c-4eef-b9a6-705c23d614a2-backend@sha256:d04970a9cc0352eb362f8f50723efccfb52fd4456bae2f357bff12472dcc2ed6"
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
