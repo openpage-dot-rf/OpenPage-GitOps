@@ -25,7 +25,7 @@ spec:
         app.kubernetes.io/name: "backend"
         openpage/project-id: "b8a70eda-8a6c-4eef-b9a6-705c23d614a2"
       annotations:
-        openpage/source-sha: "97d86ae053573018db093fad1723d45ec35c8da5"
+        openpage/source-sha: "a9795cdbb7818011c3184dee31187eb7c5584aaf"
         openpage/config-revision: "1"
     spec:
       automountServiceAccountToken: false
@@ -33,9 +33,12 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+        sysctls:
+          - name: net.ipv4.ip_unprivileged_port_start
+            value: "0"
       containers:
         - name: "backend"
-          image: "ghcr.io/openpage-dot-rf/b8a70eda-8a6c-4eef-b9a6-705c23d614a2-backend@sha256:8447f93e9b38b4e61c9dfd2c5c9382bbfa9c300aff6cb4d2ef84eb25079589af"
+          image: "ghcr.io/openpage-dot-rf/b8a70eda-8a6c-4eef-b9a6-705c23d614a2-backend@sha256:a03e0b235e8e99b12918c0ae6178d49363a2916eab7ba105f23c9547e4b8f070"
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
