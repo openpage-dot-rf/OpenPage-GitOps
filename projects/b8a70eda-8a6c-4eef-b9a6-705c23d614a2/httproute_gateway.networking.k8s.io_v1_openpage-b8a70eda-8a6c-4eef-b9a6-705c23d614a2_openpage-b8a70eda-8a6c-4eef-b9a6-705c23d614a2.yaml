@@ -9,7 +9,7 @@ spec:
     - name: "openpage-gateway"
       namespace: "envoy-gateway-system"
   hostnames:
-    - "minnothing.xn--e1aamodgc0e.xn--p1ai"
+    - "xn--b1afiashkohcid.xn--e1aamodgc0e.xn--p1ai"
   rules:
     - matches:
         - path:
