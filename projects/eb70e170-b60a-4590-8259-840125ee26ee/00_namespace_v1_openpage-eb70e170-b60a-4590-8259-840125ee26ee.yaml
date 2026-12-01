@@ -1,0 +1,10 @@
+# Source: openpage-app/templates/namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "openpage-eb70e170-b60a-4590-8259-840125ee26ee"
+  labels:
+    openpage/project-id: "eb70e170-b60a-4590-8259-840125ee26ee"
+    openpage.networking/allow-gateway: "true"
+    pod-security.kubernetes.io/enforce: restricted
+

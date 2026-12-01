@@ -1,0 +1,28 @@
+# Source: openpage-app/templates/httproute.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: "openpage-eb70e170-b60a-4590-8259-840125ee26ee"
+  namespace: "openpage-eb70e170-b60a-4590-8259-840125ee26ee"
+spec:
+  parentRefs:
+    - name: "openpage-gateway"
+      namespace: "envoy-gateway-system"
+  hostnames:
+    - "xn--b1afiashkohcid.xn--e1aamodgc0e.xn--p1ai"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: "/"
+      backendRefs:
+        - name: "frontend-3d997f3a4376"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: "/api"
+      backendRefs:
+        - name: "backend-58a87e731fe4"
+          port: 8000
+
