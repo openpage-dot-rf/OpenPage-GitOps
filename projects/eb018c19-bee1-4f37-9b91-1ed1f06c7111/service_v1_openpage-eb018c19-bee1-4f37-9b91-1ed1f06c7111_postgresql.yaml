@@ -1,0 +1,16 @@
+# Source: openpage-app/templates/postgresql.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgresql
+  namespace: "openpage-eb018c19-bee1-4f37-9b91-1ed1f06c7111"
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/component: postgresql
+    openpage/project-id: "eb018c19-bee1-4f37-9b91-1ed1f06c7111"
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+

@@ -1,0 +1,76 @@
+# Source: openpage-app/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "backend-a231fa373082"
+  namespace: "openpage-eb018c19-bee1-4f37-9b91-1ed1f06c7111"
+  labels:
+    app.kubernetes.io/name: "backend"
+    openpage/project-id: "eb018c19-bee1-4f37-9b91-1ed1f06c7111"
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 600
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: "backend"
+      openpage/project-id: "eb018c19-bee1-4f37-9b91-1ed1f06c7111"
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: "backend"
+        openpage/project-id: "eb018c19-bee1-4f37-9b91-1ed1f06c7111"
+      annotations:
+        openpage/source-sha: "3f5eab9608928d41d2b8576639106723f6210484"
+        openpage/config-revision: "1"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        sysctls:
+          - name: net.ipv4.ip_unprivileged_port_start
+            value: "0"
+      containers:
+        - name: "backend"
+          image: "ghcr.io/openpage-dot-rf/eb018c19-bee1-4f37-9b91-1ed1f06c7111-backend@sha256:a84c4e7d58c4a6903a024b2da4024d954f5f2cadd8ef79f6b3a5712aa36f2373"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 200m
+              memory: 128Mi
+          ports:
+            - containerPort: 8000
+          env:
+            - name: "ALLOWED_ORIGINS"
+              value: "https://xn--80ajqkq.xn--e1aamodgc0e.xn--p1ai"
+            - name: "DB_HOST"
+              value: "postgresql"
+            - name: "DB_NAME"
+              value: "app"
+            - name: "DB_PORT"
+              value: "5432"
+            - name: "DB_USER"
+              value: "app"
+            - name: "DB_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "db-credentials"
+                  key: "password"
+            - name: "SECRET_KEY"
+              valueFrom:
+                secretKeyRef:
+                  name: "runtime-secrets"
+                  key: "SECRET_KEY"
+

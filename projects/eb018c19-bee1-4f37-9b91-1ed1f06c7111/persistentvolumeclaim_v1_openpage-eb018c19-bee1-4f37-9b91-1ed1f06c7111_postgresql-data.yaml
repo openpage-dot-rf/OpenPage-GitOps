@@ -1,0 +1,13 @@
+# Source: openpage-app/templates/postgresql.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgresql-data
+  namespace: "openpage-eb018c19-bee1-4f37-9b91-1ed1f06c7111"
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: "longhorn"
+  resources:
+    requests:
+      storage: "2Gi"
+
